@@ -4,7 +4,7 @@ pipeline {
     environment {
         REGISTRY_CREDS_ID = 'docker-hub-pat'
         REGISTRY_USERNAME = 'rhake23'
-        IMAGE_NAME = 'rutuja-hake/python-flask-app'
+        IMAGE_NAME = 'rhake23/python-flask-app'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
 
