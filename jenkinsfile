@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    environment {
+        REGISTRY_CREDS_ID = credentials('docker-hub-pat')
+        IMAGE_NAME = 'rutuja-hake/python-flask-app'
+        IMAGE_TAG = "${env.BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Initialize the environment') {
+            steps {
+                script {
+                    echo "Initializing the environment..."
+                    sh 'docker --version'
+                }
+            }
+        }
+
+        stage('Build and Tag Docker Image') {
+            steps {
+                script {
+                    echo "Building and tagging Docker image..."
+                    sh "docker image build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+                }
+            }
+        }
+    }
+}
