@@ -25,5 +25,15 @@ pipeline {
                 }
             }
         }
+
+        stage('Push Docker Image to Registry') {
+            steps {
+                    echo "Pushing Docker image to registry..."
+                    withCredentials([usernamePassword(credentialsId: "${REGISTRY_CREDS_ID}")]) {
+                        sh "docker image push ${IMAGE_NAME}:${IMAGE_TAG}"
+                    }
+                }
+            }
+        }
     }
 }
