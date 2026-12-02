@@ -30,6 +30,7 @@ pipeline {
             steps {
                     echo "Pushing Docker image to registry..."
                     withCredentials([usernamePassword(credentialsId: "${REGISTRY_CREDS_ID}", usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+                        sh "echo ${PASSWORD} | docker login -u ${USERNAME} --password-stdin"
                         sh "docker image push ${IMAGE_NAME}:${IMAGE_TAG}"
                     }
                 }
